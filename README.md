@@ -6,7 +6,7 @@
 
 [Portfolio](https://www.ayushhh.me/) · [LinkedIn](https://www.linkedin.com/in/ayush-agrawal-869940290/) · [Repositories](https://github.com/Ayuussshhh?tab=repositories)
 
-[What inspires me](#what-inspires-me) · [How I build](#how-i-build) · [On my workbench](#on-my-workbench)
+[What inspires me](#what-inspires-me) · [How I build](#how-i-build) 
 
 ---
 
