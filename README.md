@@ -1,8 +1,4 @@
 <a href="https://github.com/Ayuussshhh"><img align="right" src="https://avatars.githubusercontent.com/u/149790144?s=208&amp;v=4" width="104" height="104" alt="Ayush Agrawal’s GitHub avatar"></a>
-<p align="center">
-  <a href="https://www.ayushhh.me/"><img src="./assets/ayushhh.me.svg" width="146" alt="Visit ayushhh.me"></a>&nbsp;&nbsp;
-  <a href="https://www.linkedin.com/in/ayush-agrawal-869940290/"><img src="./assets/linkedin.svg" width="127" alt="Connect on LinkedIn"></a>
-</p>
 
 # Hey, I’m Ayush Agrawal
 
