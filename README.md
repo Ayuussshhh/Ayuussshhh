@@ -13,6 +13,7 @@
 ## What inspires me
 
 I like tools that give people a clear next step. A search result that opens at the sentence you remember. An error log that tells you which call failed. A migration check that shows what could lock a table. These are the kinds of problems I enjoy digging into because a small change in the software can save someone a lot of guesswork.
+I like challenges and working on a complex task and all. I like to break things to understand there working and all as this is the closest I can get to understand there architecture.
 
 ## How I build
 
