@@ -1,4 +1,3 @@
-<a href="https://github.com/Ayuussshhh"><img align="right" src="https://avatars.githubusercontent.com/u/149790144?s=208&amp;v=4" width="104" height="104" alt="Ayush Agrawal’s GitHub avatar"></a>
 
 # Hey, I’m Ayush Agrawal
 
