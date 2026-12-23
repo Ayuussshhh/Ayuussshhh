@@ -1,0 +1,35 @@
+name: Wake Rummage
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/**", ".github/workflows/rummage.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rummage
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - name: Draw the raccoon and refresh the README
+        run: node scripts/rummage.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Commit if something changed
+        run: |
+          git add assets README.md
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Rummage: update from latest push"
+          git pull --rebase
+          git push
