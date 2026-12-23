@@ -1,0 +1,45 @@
+name: Update Pip
+
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/**", "art/**", ".github/workflows/pip.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pip
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - name: Draw Pip from today's contributions
+        run: node scripts/pip.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      # The pictures live alone on the "pip" branch, always as one commit,
+      # so main keeps a clean history and the repo stays small.
+      - name: Publish to the pip branch if something changed
+        run: |
+          if git fetch -q --depth=1 origin pip; then
+            same=yes
+            for f in pip.svg pip-narrow.svg; do
+              git show "FETCH_HEAD:$f" | cmp -s - "out/$f" || same=no
+            done
+            [ "$same" = yes ] && exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan pip-next
+          git rm -rfq --cached .
+          mv out/pip.svg out/pip-narrow.svg .
+          git add -f pip.svg pip-narrow.svg
+          git commit -qm "Pip today"
+          git push -f origin HEAD:pip
